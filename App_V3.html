@@ -1,0 +1,1292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>Re-Loved | Give Fashion a Second Life</title>
+
+<style>
+:root {
+  --black:#171717;
+  --white:#fff;
+  --cream:#f7f7f5;
+  --grey:#777;
+  --line:#e7e7e3;
+  --beige:#eae8e2;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--black);
+  font-family:Arial,sans-serif;
+}
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+
+.announcement {
+  background:var(--black);
+  color:white;
+  text-align:center;
+  padding:10px;
+  font-size:10px;
+  letter-spacing:2px;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--cream);
+  border-bottom:1px solid var(--line);
+}
+nav {
+  max-width:1150px;
+  margin:auto;
+  padding:17px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.brand {
+  font: bold 28px Georgia,serif;
+  letter-spacing:3px;
+  text-decoration:none;
+  color:var(--black);
+}
+.brand small {
+  display:block;
+  text-align:center;
+  font:9px Arial,sans-serif;
+  letter-spacing:3px;
+  color:var(--grey);
+}
+.navlinks {
+  display:flex;
+  gap:25px;
+}
+.navlinks a {
+  color:var(--black);
+  text-decoration:none;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.bag-button,.menu-button {
+  border:1px solid var(--black);
+  background:transparent;
+  border-radius:25px;
+  padding:10px 16px;
+}
+.menu-button { display:none; }
+
+.hero {
+  max-width:1150px;
+  margin:auto;
+  padding:75px 22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.eyebrow {
+  font-size:10px;
+  color:var(--grey);
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+h1 {
+  font:normal clamp(48px,7vw,82px)/1 Georgia,serif;
+  margin:20px 0;
+}
+.hero p {
+  color:#666;
+  max-width:440px;
+  line-height:1.8;
+  font-size:14px;
+}
+.hero-art {
+  min-height:370px;
+  border-radius:48% 48% 12px 12px;
+  background:linear-gradient(145deg,#dedbd4,#bdb7ad,#e8e5df);
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.hero-art span {
+  font:italic 45px Georgia,serif;
+  color:white;
+  text-align:center;
+}
+.hero-art small {
+  position:absolute;
+  bottom:25px;
+  right:20px;
+  background:white;
+  border-radius:50%;
+  padding:25px 15px;
+  font:11px Georgia,serif;
+  text-align:center;
+}
+.button {
+  display:inline-block;
+  background:var(--black);
+  color:white;
+  border:1px solid var(--black);
+  padding:14px 22px;
+  margin-top:15px;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-size:10px;
+}
+.button:hover {
+  background:transparent;
+  color:var(--black);
+}
+.button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+section { scroll-margin-top:85px; }
+.section {
+  max-width:1150px;
+  margin:auto;
+  padding:60px 22px;
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:25px;
+}
+h2 {
+  font:normal clamp(30px,4vw,45px) Georgia,serif;
+  margin:10px 0;
+}
+.section-note {
+  max-width:390px;
+  color:var(--grey);
+  font-size:12px;
+  line-height:1.7;
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:20px 0;
+}
+.toolbar input,.toolbar select,
+.field input,.field select,.field textarea {
+  border:1px solid var(--line);
+  background:white;
+  padding:12px;
+  border-radius:8px;
+}
+.toolbar input {
+  flex:1;
+  min-width:180px;
+}
+.chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:20px 0;
+}
+.chip {
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:transparent;
+  padding:9px 14px;
+  font-size:10px;
+}
+.chip.active,.chip:hover {
+  background:var(--black);
+  color:white;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+.product-card { min-width:0; }
+.product-image {
+  aspect-ratio:4/5;
+  background:linear-gradient(145deg,#e9e6e0,#d4d0c8);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.placeholder {
+  color:#777168;
+  font:italic 30px Georgia,serif;
+  text-align:center;
+}
+.tag {
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:white;
+  padding:7px 10px;
+  border-radius:20px;
+  font-size:9px;
+  text-transform:uppercase;
+}
+.tag.sold {
+  background:var(--black);
+  color:white;
+}
+.product-info { padding:13px 2px; }
+.product-info h3 {
+  font:normal 18px Georgia,serif;
+  margin:0 0 7px;
+}
+.meta,.help {
+  color:var(--grey);
+  font-size:11px;
+  line-height:1.7;
+}
+.rating {
+  margin-top:7px;
+  color:#806b48;
+  font-size:11px;
+}
+.price-row {
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+  font-size:13px;
+}
+.card-actions {
+  display:flex;
+  gap:7px;
+  margin-top:12px;
+}
+.small-btn {
+  flex:1;
+  border:1px solid var(--black);
+  border-radius:20px;
+  background:transparent;
+  padding:10px 5px;
+  font-size:9px;
+  text-transform:uppercase;
+}
+.small-btn.primary {
+  background:var(--black);
+  color:white;
+}
+.small-btn:disabled { opacity:.4; }
+.empty {
+  grid-column:1/-1;
+  padding:40px;
+  text-align:center;
+  border:1px dashed #bbb;
+  color:var(--grey);
+}
+.story { background:var(--beige); }
+.story-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:70px 22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.story-quote {
+  font:normal clamp(32px,4vw,48px) Georgia,serif;
+}
+.story-copy {
+  color:#666;
+  font-size:13px;
+  line-height:1.9;
+}
+.donate-panel {
+  background:white;
+  padding:28px;
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.notice {
+  background:#f3f1ec;
+  border-left:3px solid #b6a995;
+  padding:14px;
+  color:#555;
+  font-size:12px;
+  line-height:1.7;
+  margin:15px 0;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.field.full { grid-column:1/-1; }
+.field label {
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.field input,.field select,.field textarea { width:100%; }
+.field textarea { min-height:90px; }
+.status-message {
+  display:none;
+  padding:15px;
+  margin-top:15px;
+  background:#f1f0eb;
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.7;
+}
+footer {
+  background:var(--black);
+  color:white;
+  padding:35px 22px;
+}
+.footer-inner {
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+}
+footer p {
+  color:#aaa;
+  font-size:11px;
+  line-height:1.7;
+}
+.modal-backdrop {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#0008;
+  padding:18px;
+  align-items:center;
+  justify-content:center;
+}
+.modal-backdrop.open { display:flex; }
+.modal {
+  background:white;
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
+  border-radius:15px;
+  padding:25px;
+}
+.modal-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.modal-head h3 {
+  font:normal 27px Georgia,serif;
+}
+.close {
+  border:0;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+  font-size:20px;
+}
+.cart-line {
+  display:flex;
+  justify-content:space-between;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.cart-line small {
+  display:block;
+  color:var(--grey);
+  margin-top:5px;
+}
+.qty-controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.qty-controls button {
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:white;
+  width:27px;
+  height:27px;
+}
+.total-row {
+  display:flex;
+  justify-content:space-between;
+  padding:18px 0;
+  font-weight:bold;
+}
+.detail-layout {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:20px;
+  margin-top:20px;
+}
+.detail-swatch {
+  min-height:220px;
+  background:linear-gradient(145deg,#e7e3dc,#c9c2b7);
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  font:italic 30px Georgia,serif;
+  color:#777;
+}
+.review-item {
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  font-size:12px;
+  line-height:1.7;
+}
+.review-stars { color:#806b48; }
+
+@media(max-width:850px) {
+  .products { grid-template-columns:repeat(3,1fr); }
+}
+@media(max-width:650px) {
+  .hero,.story-inner { grid-template-columns:1fr; }
+  .products { grid-template-columns:repeat(2,1fr); }
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    right:0;
+    padding:20px;
+    background:var(--cream);
+    flex-direction:column;
+  }
+  .navlinks.open { display:flex; }
+  .menu-button { display:block; }
+  .section-head { flex-direction:column; align-items:flex-start; }
+  .form-grid { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+  .detail-layout { grid-template-columns:1fr; }
+  .footer-inner { flex-direction:column; }
+}
+@media(max-width:370px) {
+  .products { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+GIVE FASHION A SECOND LIFE · THOUGHTFULLY PRE-LOVED
+</div>
+
+<header>
+<nav>
+  <a class="brand" href="#">
+    RE-LOVED
+    <small>PRE-LOVED FINDS</small>
+  </a>
+
+  <button class="menu-button" id="menuButton">☰</button>
+
+  <div class="navlinks" id="navLinks">
+    <a href="#shop">Shop</a>
+    <a href="#story">Our Story</a>
+    <a href="#donate">Donate</a>
+  </div>
+
+  <button class="bag-button" id="openCart">
+    Bag (<span id="bagCount">0</span>)
+  </button>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">A more thoughtful wardrobe</div>
+    <h1>Wear it.<br>Love it.<br><i>Re-Love it.</i></h1>
+    <p>
+      Discover pre-loved pieces with more life left in them.
+      A little less waste, a little more character, and a fresh
+      story for every find.
+    </p>
+    <a class="button" href="#shop">Explore the collection</a>
+  </div>
+
+  <div class="hero-art">
+    <span>second<br>stories</span>
+    <small>GIVE IT<br>ANOTHER<br>CHAPTER</small>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">The current edit</div>
+      <h2>Find your next favourite.</h2>
+    </div>
+    <p class="section-note">
+      Every piece is one-of-a-kind. Check the condition,
+      size and description before choosing your find.
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Search pieces...">
+
+    <select id="audienceFilter">
+      <option value="All">All audiences</option>
+      <option>Women</option>
+      <option>Men</option>
+      <option>Kids</option>
+    </select>
+
+    <select id="sortSelect">
+      <option value="featured">Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+
+  <div class="chips" id="categoryChips">
+    <button class="chip active" data-category="All">All</button>
+    <button class="chip" data-category="Tops & T-shirts">Tops</button>
+    <button class="chip" data-category="Jeans & Trousers">Jeans</button>
+    <button class="chip" data-category="Dresses">Dresses</button>
+    <button class="chip" data-category="Jackets & Hoodies">Jackets</button>
+    <button class="chip" data-category="Accessories">Accessories</button>
+    <button class="chip" data-category="Shoes">Shoes</button>
+    <button class="chip" data-category="Traditional Indian">Traditional</button>
+  </div>
+
+  <div class="products" id="productGrid"></div>
+
+  <p class="help">
+    These are sample catalogue products. Replace them with
+    real, reviewed and approved listings before launch.
+  </p>
+</section>
+
+<section class="story" id="story">
+  <div class="story-inner">
+    <div class="story-quote">
+      Good style deserves <i>another story.</i>
+    </div>
+
+    <div class="story-copy">
+      <div class="eyebrow">The Re-Loved idea</div>
+      <p>
+        Re-Loved is built around giving wearable fashion another
+        chance. We want to make discovering pre-loved clothing
+        feel simple, considered and special.
+      </p>
+      <p>
+        Each donated item is reviewed before it is listed.
+        We aim to publish approved products within three days
+        of submission. Not every submission can be accepted.
+      </p>
+      <a class="button" href="#donate">Donate an item</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="donate">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Pass it on</div>
+      <h2>Donate a pre-loved piece.</h2>
+    </div>
+    <p class="section-note">
+      Every submission is manually reviewed before it can
+      appear in the shop.
+    </p>
+  </div>
+
+  <div class="donate-panel">
+    <div class="notice">
+      <strong>Three-day review goal:</strong>
+      We aim to review each donation and publish accepted items
+      within three days. Submission does not guarantee acceptance.
+    </div>
+
+    <form id="donationForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="donorName">Your name</label>
+          <input id="donorName" required maxlength="70">
+        </div>
+
+        <div class="field">
+          <label for="itemName">Product name</label>
+          <input id="itemName" required maxlength="90"
+                 placeholder="e.g. Blue denim jacket">
+        </div>
+
+        <div class="field">
+          <label for="donationAudience">Audience</label>
+          <select id="donationAudience" required>
+            <option value="">Choose</option>
+            <option>Women</option>
+            <option>Men</option>
+            <option>Kids</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="donationCategory">Category</label>
+          <select id="donationCategory" required>
+            <option value="">Choose</option>
+            <option>Tops & T-shirts</option>
+            <option>Jeans & Trousers</option>
+            <option>Dresses</option>
+            <option>Jackets & Hoodies</option>
+            <option>Accessories</option>
+            <option>Shoes</option>
+            <option>Traditional Indian</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="itemSize">Size</label>
+          <input id="itemSize" required maxlength="30">
+        </div>
+
+        <div class="field">
+          <label for="itemCondition">Condition</label>
+          <select id="itemCondition" required>
+            <option value="">Choose</option>
+            <option>Unused with tags</option>
+            <option>Unused without tags</option>
+            <option>Excellent</option>
+            <option>Good</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="itemDescription">Description and flaws</label>
+          <textarea id="itemDescription" required maxlength="700"
+            placeholder="Describe the item honestly, including any marks or wear."></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="itemPhotos">Photos (preview only)</label>
+          <input id="itemPhotos" type="file" accept="image/*" multiple>
+          <p class="help" id="photoPreview">
+            Choose up to four clear photos.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        Preview version only: this form does not upload or save
+        your submission online. Do not enter private contact details.
+        A secure backend is required before accepting real donations.
+      </div>
+
+      <button class="button" type="submit">
+        Preview donation submission
+      </button>
+
+      <div class="status-message" id="donationStatus" role="status"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="brand" style="color:white">RE-LOVED</div>
+      <p>Give Fashion a Second Life.</p>
+    </div>
+
+    <p>
+      © <span id="year"></span> Re-Loved<br>
+      Online orders and donations are not active in this preview.
+    </p>
+  </div>
+</footer>
+
+<!-- SHOPPING BAG MODAL -->
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Your bag</h3>
+      <button class="close" data-close="cartModal">×</button>
+    </div>
+
+    <div id="cartContents"></div>
+
+    <div class="total-row">
+      <span>Subtotal</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+
+    <p class="help">
+      Checkout and payment are not enabled in this preview.
+    </p>
+
+    <button class="button" id="checkoutDemo">
+      Checkout unavailable
+    </button>
+  </div>
+</div>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Product details</h3>
+      <button class="close" data-close="detailModal">×</button>
+    </div>
+
+    <div id="detailContents"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* SAMPLE PRODUCTS
+   Replace these with real products after reviewing and approving them.
+   Reviews are empty until genuine customer reviews exist.
+*/
+
+const products = [
+  {
+    id:1,
+    name:"Classic Cotton Shirt",
+    category:"Tops & T-shirts",
+    audience:"Women",
+    size:"M",
+    condition:"Excellent",
+    price:399,
+    stock:1,
+    description:"A versatile cotton shirt in a soft neutral shade.",
+    reviews:[]
+  },
+  {
+    id:2,
+    name:"Everyday Denim",
+    category:"Jeans & Trousers",
+    audience:"Men",
+    size:"30",
+    condition:"Good",
+    price:549,
+    stock:1,
+    description:"A comfortable everyday denim pair.",
+    reviews:[]
+  },
+  {
+    id:3,
+    name:"Minimal Midi Dress",
+    category:"Dresses",
+    audience:"Women",
+    size:"S",
+    condition:"Excellent",
+    price:699,
+    stock:1,
+    description:"A simple midi dress for different occasions.",
+    reviews:[]
+  },
+  {
+    id:4,
+    name:"Relaxed Hoodie",
+    category:"Jackets & Hoodies",
+    audience:"Kids",
+    size:"12–13Y",
+    condition:"Good",
+    price:449,
+    stock:0,
+    description:"A cosy hoodie. This sample is out of stock.",
+    reviews:[]
+  },
+  {
+    id:5,
+    name:"Everyday Tote",
+    category:"Accessories",
+    audience:"Women",
+    size:"One size",
+    condition:"Excellent",
+    price:249,
+    stock:1,
+    description:"A practical tote bag for daily essentials.",
+    reviews:[]
+  },
+  {
+    id:6,
+    name:"Canvas Sneakers",
+    category:"Shoes",
+    audience:"Men",
+    size:"UK 7",
+    condition:"Good",
+    price:599,
+    stock:1,
+    description:"Pre-loved canvas sneakers.",
+    reviews:[]
+  },
+  {
+    id:7,
+    name:"Printed Kurta",
+    category:"Traditional Indian",
+    audience:"Women",
+    size:"L",
+    condition:"Excellent",
+    price:499,
+    stock:1,
+    description:"A printed kurta for everyday wear.",
+    reviews:[]
+  },
+  {
+    id:8,
+    name:"Soft Knit Top",
+    category:"Tops & T-shirts",
+    audience:"Kids",
+    size:"10–11Y",
+    condition:"Unused without tags",
+    price:299,
+    stock:1,
+    description:"A soft knit top in unused condition.",
+    reviews:[]
+  }
+];
+
+let activeCategory = "All";
+let cart = [];
+
+const byId = id => document.getElementById(id);
+
+function money(amount) {
+  return "₹" + Number(amount).toLocaleString("en-IN");
+}
+
+/* Protect text inserted into HTML */
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* Calculate genuine review averages */
+function averageRating(reviews) {
+  if (!reviews || reviews.length === 0) return null;
+
+  return reviews.reduce(
+    (sum,review) => sum + review.rating, 0
+  ) / reviews.length;
+}
+
+/* DISPLAY PRODUCTS */
+function renderProducts() {
+  const query = byId("searchInput").value.trim().toLowerCase();
+  const audience = byId("audienceFilter").value;
+  const sort = byId("sortSelect").value;
+
+  let shown = products.filter(product => {
+    const categoryMatch =
+      activeCategory === "All" ||
+      product.category === activeCategory;
+
+    const audienceMatch =
+      audience === "All" ||
+      product.audience === audience;
+
+    const searchText = [
+      product.name,
+      product.category,
+      product.description,
+      product.size
+    ].join(" ").toLowerCase();
+
+    return categoryMatch &&
+      audienceMatch &&
+      searchText.includes(query);
+  });
+
+  if (sort === "low") {
+    shown.sort((a,b) => a.price - b.price);
+  }
+
+  if (sort === "high") {
+    shown.sort((a,b) => b.price - a.price);
+  }
+
+  if (sort === "name") {
+    shown.sort((a,b) => a.name.localeCompare(b.name));
+  }
+
+  const grid = byId("productGrid");
+
+  if (shown.length === 0) {
+    grid.innerHTML =
+      '<div class="empty">No products found. Try another search.</div>';
+    return;
+  }
+
+  grid.innerHTML = shown.map(product => {
+    const soldOut = product.stock <= 0;
+    const rating = averageRating(product.reviews);
+
+    const ratingText = rating === null
+      ? '<div class="rating">No reviews yet</div>'
+      : `<div class="rating">★ ${rating.toFixed(1)} · ${product.reviews.length} reviews</div>`;
+
+    return `
+      <article class="product-card">
+
+        <div class="product-image">
+          <span class="tag ${soldOut ? "sold" : ""}">
+            ${soldOut ? "Out of stock" : escapeHTML(product.condition)}
+          </span>
+          <div class="placeholder">Re-Loved</div>
+        </div>
+
+        <div class="product-info">
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <div class="meta">
+            ${escapeHTML(product.category)} · ${escapeHTML(product.audience)}
+            <br>
+            Size ${escapeHTML(product.size)}
+          </div>
+
+          ${ratingText}
+
+          <div class="price-row">
+            <strong>${money(product.price)}</strong>
+            <span class="meta">
+              ${soldOut ? "Unavailable" : "1 available"}
+            </span>
+          </div>
+
+          <div class="card-actions">
+            <button class="small-btn" data-details="${product.id}">
+              Details
+            </button>
+
+            <button class="small-btn primary"
+              data-add="${product.id}"
+              ${soldOut ? "disabled" : ""}>
+              ${soldOut ? "Sold out" : "Add to bag"}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* ADD TO BAG */
+function addToCart(id) {
+  const product = products.find(item => item.id === id);
+
+  if (!product || product.stock <= 0) return;
+
+  const existing = cart.find(item => item.id === id);
+  const quantity = existing ? existing.quantity : 0;
+
+  if (quantity >= product.stock) {
+    alert("No more stock is available.");
+    return;
+  }
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({id:id,quantity:1});
+  }
+
+  renderCart();
+}
+
+/* CHANGE BAG QUANTITY */
+function changeQuantity(id,change) {
+  const item = cart.find(entry => entry.id === id);
+  const product = products.find(entry => entry.id === id);
+
+  if (!item || !product) return;
+
+  const next = item.quantity + change;
+
+  if (next <= 0) {
+    cart = cart.filter(entry => entry.id !== id);
+  } else if (next <= product.stock) {
+    item.quantity = next;
+  }
+
+  renderCart();
+}
+
+/* DISPLAY BAG */
+function renderCart() {
+  const count = cart.reduce(
+    (sum,item) => sum + item.quantity,0
+  );
+
+  byId("bagCount").textContent = count;
+
+  const contents = byId("cartContents");
+
+  if (cart.length === 0) {
+    contents.innerHTML =
+      '<div class="empty">Your bag is empty.</div>';
+  } else {
+    contents.innerHTML = cart.map(item => {
+      const product = products.find(p => p.id === item.id);
+
+      return `
+        <div class="cart-line">
+          <div>
+            <strong>${escapeHTML(product.name)}</strong>
+            <small>${money(product.price)} each</small>
+          </div>
+
+          <div class="qty-controls">
+            <button data-qty="${product.id}" data-change="-1">−</button>
+            <span>${item.quantity}</span>
+            <button data-qty="${product.id}" data-change="1"
+              ${item.quantity >= product.stock ? "disabled" : ""}>+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const total = cart.reduce((sum,item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.quantity;
+  },0);
+
+  byId("cartTotal").textContent = money(total);
+}
+
+/* MODALS */
+function openModal(id) {
+  byId(id).classList.add("open");
+}
+
+function closeModal(id) {
+  byId(id).classList.remove("open");
+}
+
+/* PRODUCT DETAILS */
+function showDetails(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  let reviewsHTML;
+
+  if (product.reviews.length > 0) {
+    reviewsHTML = product.reviews.map(review => `
+      <div class="review-item">
+        <div class="review-stars">
+          ${"★".repeat(review.rating)}
+        </div>
+        <strong>${escapeHTML(review.author)}</strong>
+        <br>
+        ${escapeHTML(review.text)}
+      </div>
+    `).join("");
+  } else {
+    reviewsHTML =
+      '<p class="help">No customer reviews yet.</p>';
+  }
+
+  byId("detailContents").innerHTML = `
+    <div class="detail-layout">
+
+      <div class="detail-swatch">Re-Loved</div>
+
+      <div>
+        <div class="eyebrow">${escapeHTML(product.category)}</div>
+
+        <h2>${escapeHTML(product.name)}</h2>
+
+        <p><strong>${money(product.price)}</strong></p>
+
+        <p class="help">
+          Audience: ${escapeHTML(product.audience)}
+          <br>
+          Size: ${escapeHTML(product.size)}
+          <br>
+          Condition: ${escapeHTML(product.condition)}
+          <br>
+          Stock: ${product.stock > 0 ? "In stock" : "Out of stock"}
+        </p>
+
+        <p>${escapeHTML(product.description)}</p>
+
+        <button class="button" data-add="${product.id}"
+          ${product.stock <= 0 ? "disabled" : ""}>
+          ${product.stock <= 0 ? "Out of stock" : "Add to bag"}
+        </button>
+      </div>
+
+    </div>
+
+    <h3>Customer reviews</h3>
+    ${reviewsHTML}
+  `;
+
+  openModal("detailModal");
+}
+
+/* PRODUCT BUTTON EVENTS */
+byId("productGrid").addEventListener("click",event => {
+  const add = event.target.closest("[data-add]");
+  const details = event.target.closest("[data-details]");
+
+  if (add) {
+    addToCart(Number(add.dataset.add));
+  }
+
+  if (details) {
+    showDetails(Number(details.dataset.details));
+  }
+});
+
+/* ADD FROM PRODUCT DETAILS */
+byId("detailContents").addEventListener("click",event => {
+  const add = event.target.closest("[data-add]");
+
+  if (add) {
+    addToCart(Number(add.dataset.add));
+    closeModal("detailModal");
+    openModal("cartModal");
+  }
+});
+
+/* BAG BUTTON EVENTS */
+byId("cartContents").addEventListener("click",event => {
+  const control = event.target.closest("[data-qty]");
+
+  if (control) {
+    changeQuantity(
+      Number(control.dataset.qty),
+      Number(control.dataset.change)
+    );
+  }
+});
+
+/* CATEGORY FILTERS */
+byId("categoryChips").addEventListener("click",event => {
+  const chip = event.target.closest("[data-category]");
+  if (!chip) return;
+
+  activeCategory = chip.dataset.category;
+
+  document.querySelectorAll(".chip").forEach(button => {
+    button.classList.toggle("active",button === chip);
+  });
+
+  renderProducts();
+});
+
+/* SEARCH, AUDIENCE AND SORT */
+byId("searchInput").addEventListener("input",renderProducts);
+byId("audienceFilter").addEventListener("change",renderProducts);
+byId("sortSelect").addEventListener("change",renderProducts);
+
+/* OPEN BAG */
+byId("openCart").addEventListener("click",() => {
+  openModal("cartModal");
+});
+
+/* CLOSE MODALS */
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click",() => {
+    closeModal(button.dataset.close);
+  });
+});
+
+document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+  backdrop.addEventListener("click",event => {
+    if (event.target === backdrop) {
+      backdrop.classList.remove("open");
+    }
+  });
+});
+
+/* CHECKOUT IS DISABLED */
+byId("checkoutDemo").addEventListener("click",() => {
+  alert("Checkout is not enabled. No payment or order has been placed.");
+});
+
+/* MOBILE MENU */
+byId("menuButton").addEventListener("click",() => {
+  byId("navLinks").classList.toggle("open");
+});
+
+byId("navLinks").querySelectorAll("a").forEach(link => {
+  link.addEventListener("click",() => {
+    byId("navLinks").classList.remove("open");
+  });
+});
+
+/* PHOTO SELECTION PREVIEW */
+byId("itemPhotos").addEventListener("change",event => {
+  const files = Array.from(event.target.files || []);
+
+  if (files.length > 4) {
+    alert("Please select no more than four photos.");
+    event.target.value = "";
+    byId("photoPreview").textContent =
+      "Please choose up to four photos.";
+    return;
+  }
+
+  byId("photoPreview").textContent = files.length
+    ? files.map(file => file.name).join(" · ")
+    : "No photos selected.";
+});
+
+/* DONATION FORM PREVIEW */
+byId("donationForm").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const status = byId("donationStatus");
+  status.style.display = "block";
+
+  status.textContent =
+    "Preview only — your donation has NOT been sent or saved. " +
+    "Thank you for wanting to give this item a second life! " +
+    "When a secure donation system is connected, submissions " +
+    "will enter Pending Review. You will manually approve or " +
+    "reject each item. Approved items are aimed to be published " +
+    "within three days.";
+
+  status.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+});
+
+/* START WEBSITE */
+byId("year").textContent = new Date().getFullYear();
+
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>
+S
